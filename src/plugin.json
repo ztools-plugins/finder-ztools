@@ -1,0 +1,64 @@
+{
+  "name": "finder-helper",
+  "title": "Finder 助手",
+  "description": "快速复制文件路径",
+  "version": "26.1.21",
+  "main": "index.html",
+  "preload": "preload.js",
+  "logo": "logo.png",
+  "features": [
+    {
+      "code": "copyPath-help",
+      "explain": "复制路径-帮助",
+      "cmds": [
+        "复制路径-帮助"
+      ]
+    },
+    {
+      "code": "copyPath-files",
+      "explain": "复制路径",
+      "mainHidden": true,
+      "cmds": [
+        {
+          "type": "files",
+          "label": "复制路径"
+        }
+      ]
+    },
+    {
+      "code": "copyPath-window",
+      "explain": "复制当前路径",
+      "mainHidden": true,
+      "cmds": [
+        {
+          "type": "window",
+          "label": "复制当前路径",
+          "match": {
+            "app": [
+              "Finder.app",
+              "explorer.exe"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code": "copyPath-clone-window",
+      "explain": "新窗口打开当前路径",
+      "icon": "icons/folder.png",
+      "mainHidden": true,
+      "cmds": [
+        {
+          "type": "window",
+          "label": "新窗口打开当前路径",
+          "match": {
+            "app": [
+              "Finder.app",
+              "explorer.exe"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

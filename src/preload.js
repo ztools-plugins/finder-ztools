@@ -4,9 +4,13 @@ const fs = require('fs')
 const path = require('path')
 const { exec } = require('child_process')
 
+// ytools
+const ytools = window.utools || window.ztools
+// ytools end
+
 function getFinderPath(callback) {
     if (process.platform !== 'darwin') {
-        utools.showNotification('此功能仅支持 macOS')
+        ytools.showNotification('此功能仅支持 macOS')
         return callback(null)
     }
 
@@ -31,30 +35,30 @@ function getFinderPath(callback) {
     })
 }
 
-utools.onPluginEnter(({code, type, payload, optional}) => {
+ytools.onPluginEnter(({code, type, payload, optional}) => {
     console.log('用户进入插件', code, type, payload)
     if (code == 'copyPath-files') {
-        utools.copyText(payload[0].path)
+        ytools.copyText(payload[0].path)
         console.log('用户进入插件2')
-        utools.outPlugin()
-        utools.hideMainWindow()
-        // utools.showNotification('已复制')
+        ytools.outPlugin()
+        ytools.hideMainWindow()
+        // ytools.showNotification('已复制')
         console.log('用户进入插件3')
     }
     else if (code == 'copyPath-window') {
         if (payload && payload.app === 'Finder.app') {
             getFinderPath((path) => {
                 console.log('flow/path', path)
-                utools.copyText(path)
-                utools.outPlugin()
-                utools.hideMainWindow()
-                // utools.showNotification('已复制')
+                ytools.copyText(path)
+                ytools.outPlugin()
+                ytools.hideMainWindow()
+                // ytools.showNotification('已复制')
             })
         } else if (process.platform === 'win32' && payload && payload.app === 'explorer.exe') {
             // Windows 实现可以在此添加
-            utools.showNotification('Windows 下获取资源管理器路径功能暂未实现')
+            ytools.showNotification('Windows 下获取资源管理器路径功能暂未实现')
         } else {
-            utools.showNotification('不支持的应用程序')
+            ytools.showNotification('不支持的应用程序')
         }
     }
     else if (code == 'copyPath-clone-window') {
@@ -74,12 +78,12 @@ end tell'`
                         exec(cmd, (error, stdout, stderr) => {
                             console.log('exec/err', error, stdout, stderr)
                             if (error) {
-                                utools.showNotification('命令执行失败')    
+                                ytools.showNotification('命令执行失败')    
                                 return
                             }
                         });
-                        window.utools.hideMainWindow()
-                        window.utools.outPlugin()
+                        ytools.hideMainWindow()
+                        ytools.outPlugin()
                     }
                     else if (stat.isDirectory()) {
                         // const cmd = `open -n "${filePath}"`
@@ -90,30 +94,30 @@ end tell'`
                         exec(cmd, (error, stdout, stderr) => {
                             console.log('exec/err', error, stdout, stderr)
                             if (error) {
-                                utools.showNotification('命令执行失败')    
+                                ytools.showNotification('命令执行失败')    
                                 return
                             }
                         });
-                        window.utools.hideMainWindow()
-                        window.utools.outPlugin()
+                        ytools.hideMainWindow()
+                        ytools.outPlugin()
                     }
                     else {
-                        utools.showNotification('未知文件类型')    
-                        window.utools.hideMainWindow()
-                        window.utools.outPlugin()
+                        ytools.showNotification('未知文件类型')    
+                        ytools.hideMainWindow()
+                        ytools.outPlugin()
                     }
                 }
                 else {
-                    utools.showNotification('路径不存在')
-                    window.utools.hideMainWindow()
-                    window.utools.outPlugin()
+                    ytools.showNotification('路径不存在')
+                    ytools.hideMainWindow()
+                    ytools.outPlugin()
                 }
             })
         } else if (process.platform === 'win32' && payload && payload.app === 'explorer.exe') {
             // Windows 实现可以在此添加
-            utools.showNotification('Windows 下获取资源管理器路径功能暂未实现')
+            ytools.showNotification('Windows 下获取资源管理器路径功能暂未实现')
         } else {
-            utools.showNotification('不支持的应用程序')
+            ytools.showNotification('不支持的应用程序')
         }
     }
     
